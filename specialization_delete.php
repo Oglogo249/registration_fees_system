@@ -1,0 +1,2 @@
+<?php
+require_once 'config.php';require_admin();if($_SERVER['REQUEST_METHOD']!=='POST'){redirect('specializations.php');}verify_csrf();$id=(int)($_POST['id']??0);try{$s=db()->prepare("DELETE FROM specializations WHERE id=?");$s->execute([$id]);flash('success','تم حذف التخصص.');}catch(PDOException $e){flash('error','لا يمكن حذف هذا التخصص لوجود طلبات تسجيل مرتبطة به. يمكنك إيقافه بدلاً من حذفه.');}redirect('specializations.php');
